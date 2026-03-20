@@ -1,0 +1,200 @@
+/* --- General Styles --- */
+body {
+    margin: 0;
+    padding: 100px 0 0 0;
+    /* Space for the header */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+    background-color: #e9edc9;
+    position: relative;
+    overflow: hidden;
+
+}
+
+/* Background Image Layer (Blurred) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('rashedul.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(2px) brightness(1.2) opacity(0.9);
+    z-index: -1;
+}
+
+/* --- Header & Logo --- */
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: flex-start;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 4.5vw;
+    margin-bottom: 25px;
+    margin-top: 5px;
+    color: #333;
+    text-align: center;
+    font-weight: bold;
+    padding: 0 15px;
+}
+
+/* --- Wheel Styles --- */
+.wheel-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 10px 0;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+}
+
+#wheelCanvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    display: block;
+}
+
+.marker {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 35px solid var(--pointer-color, #e74c3c);
+    z-index: 10;
+    filter: drop-shadow(0px 0px 1px #000);
+    transition: border-top-color 0.1s linear;
+}
+
+/* --- Controls --- */
+#spin-btn {
+    margin-top: 20px;
+    padding: 12px 40px;
+    font-size: 20px;
+    background-color: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px #d68910;
+    transition: all 0.3s ease;
+}
+
+#spin-btn:active {
+    box-shadow: 0 2px #d68910;
+    transform: translateY(2px);
+}
+
+/* --- Modal & Results --- */
+#modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 99;
+}
+
+.prize-text {
+    font-size: 30px;
+    line-height: 1.6;
+    color: #27ae60;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.accept-btn {
+    padding: 10px 20px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#spin-btn:hover {
+    background-color: #e67e22 !important;
+    cursor: pointer;
+    transform: translateY(-2px);
+    box-shadow: 0 6px #d35400;
+}
+
+.copyright {
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    background-color: rgba(44, 62, 80, 0.8); /* হালকা ট্রান্সপারেন্ট কালো */
+    color: white;
+    font-size: 14px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    letter-spacing: 1px;
+}
+
+.copyright p {
+    margin: 0;
+}
+
+.fb-link {
+    color: white;             /* লেখার রঙ সাদা থাকবে */
+    text-decoration: none;    /* নিচের আন্ডারলাইন মুছে যাবে */
+    font-weight: bold; 
+    cursor: pointer;       /* লেখাটি মোটা দেখাবে */
+    transition: color 0.3s;   /* রঙ পরিবর্তনের সময় স্মুথ হবে */
+}
+
+.fb-link:hover {
+    color: #1877f2;           /* মাউস নিলে ফেসবুকের নীল রঙ হবে */
+    text-decoration: underline; /* মাউস নিলে নিচে দাগ আসবে */
+}
+
+.copyright {
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    z-index: 9999;
+}

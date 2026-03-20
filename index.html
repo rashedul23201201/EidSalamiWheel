@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EID SALAMI - Spin Wheel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="header">
+        <div class="logo">
+            <a href="https://rashedul23201201.github.io/MyPortfolio//" target="_blank"
+                style="text-decoration: none; color: inherit;">
+                RASHEDUL
+            </a>
+        </div>
+    </div>
+
+    <h1>Spin the wheel to claim your Eid Salami!✨</h1>
+
+    <div class="wheel-container">
+        <div id="pointer" class="marker"></div>
+        <canvas id="wheelCanvas" width="400" height="400"></canvas>
+    </div>
+
+    <button id="spin-btn">SPIN NOW!</button>
+
+    <div class="overlay" id="overlay"></div>
+    <div id="modal">
+        <div class="prize-text" id="prize-display"></div>
+        <button class="accept-btn" onclick="closeModal()"
+            style="background-color: #25D366; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            Claim DUA or Salami 📩
+        </button>
+    </div>
+
+    <div id="dua-image-container"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 10000; justify-content: center; align-items: center; flex-direction: column;">
+        <img src="rashedul1.jpg" id="dua-img"
+            onerror="alert('ছবিটি পাওয়া যাচ্ছে না! ফাইলের নাম rashedul1.jpg কিনা চেক করুন।')"
+            style="max-width: 90%; max-height: 80vh; border-radius: 15px; border: 4px solid #fff;">
+        <button onclick="location.reload()"
+            style="margin-top: 20px; padding: 12px 30px; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Close
+            & Finish</button>
+    </div>
+
+    <script src="script.js"></script>
+
+    <footer class="copyright">
+        <p>&copy; 2026 RASHEDUL</a>. All Rights Reserved.</p>
+    </footer>
+</body>
+
+</html>
